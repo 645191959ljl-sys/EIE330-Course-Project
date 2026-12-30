@@ -1,0 +1,147 @@
+// Map rows and object coordinates. Regenerate from tools/levels.json.
+reg [24:0] map_rom[0:94];
+initial begin
+map_rom[0]=25'h1ffffff;
+map_rom[1]=25'h1440001;
+map_rom[2]=25'h157d77d;
+map_rom[3]=25'h1145515;
+map_rom[4]=25'h17f55f5;
+map_rom[5]=25'h1041041;
+map_rom[6]=25'h17ddfd5;
+map_rom[7]=25'h1404415;
+map_rom[8]=25'h15fddf5;
+map_rom[9]=25'h1441105;
+map_rom[10]=25'h175d7dd;
+map_rom[11]=25'h1151445;
+map_rom[12]=25'h175df75;
+map_rom[13]=25'h1044445;
+map_rom[14]=25'h17ddddf;
+map_rom[15]=25'h1055101;
+map_rom[16]=25'h1dd77fd;
+map_rom[17]=25'h1050001;
+map_rom[18]=25'h1ffffff;
+map_rom[19]=25'h1ffffff;
+map_rom[20]=25'h1044005;
+map_rom[21]=25'h17557f5;
+map_rom[22]=25'h1551405;
+map_rom[23]=25'h15ff7fd;
+map_rom[24]=25'h1440501;
+map_rom[25]=25'h155d5fd;
+map_rom[26]=25'h1145505;
+map_rom[27]=25'h1f775f5;
+map_rom[28]=25'h1444411;
+map_rom[29]=25'h15ff57d;
+map_rom[30]=25'h1450545;
+map_rom[31]=25'h15df5dd;
+map_rom[32]=25'h1010001;
+map_rom[33]=25'h15577f5;
+map_rom[34]=25'h1554445;
+map_rom[35]=25'h15d5d7d;
+map_rom[36]=25'h1444141;
+map_rom[37]=25'h1ffffff;
+map_rom[38]=25'h1ffffff;
+map_rom[39]=25'h1041001;
+map_rom[40]=25'h17f5df7;
+map_rom[41]=25'h1444105;
+map_rom[42]=25'h1557d7d;
+map_rom[43]=25'h1114141;
+map_rom[44]=25'h1f75d75;
+map_rom[45]=25'h1044515;
+map_rom[46]=25'h17f7ddd;
+map_rom[47]=25'h1044445;
+map_rom[48]=25'h17fdd75;
+map_rom[49]=25'h1140151;
+map_rom[50]=25'h155755d;
+map_rom[51]=25'h1454515;
+map_rom[52]=25'h17df5f7;
+map_rom[53]=25'h1050405;
+map_rom[54]=25'h1f5f7fd;
+map_rom[55]=25'h1044001;
+map_rom[56]=25'h1ffffff;
+map_rom[57]=25'h1ffffff;
+map_rom[58]=25'h1050401;
+map_rom[59]=25'h1f5777d;
+map_rom[60]=25'h1144141;
+map_rom[61]=25'h157dd5d;
+map_rom[62]=25'h1445151;
+map_rom[63]=25'h17dd55d;
+map_rom[64]=25'h1041545;
+map_rom[65]=25'h1d7f7fd;
+map_rom[66]=25'h1140001;
+map_rom[67]=25'h15d57ff;
+map_rom[68]=25'h1455011;
+map_rom[69]=25'h1575fd5;
+map_rom[70]=25'h1544455;
+map_rom[71]=25'h17f7f55;
+map_rom[72]=25'h1404115;
+map_rom[73]=25'h1575ffd;
+map_rom[74]=25'h1140001;
+map_rom[75]=25'h1ffffff;
+map_rom[76]=25'h1ffffff;
+map_rom[77]=25'h1050001;
+map_rom[78]=25'h17d75f5;
+map_rom[79]=25'h1445545;
+map_rom[80]=25'h1555f7d;
+map_rom[81]=25'h1154441;
+map_rom[82]=25'h17d75ff;
+map_rom[83]=25'h1551545;
+map_rom[84]=25'h1577555;
+map_rom[85]=25'h1100011;
+map_rom[86]=25'h1775ddd;
+map_rom[87]=25'h1045111;
+map_rom[88]=25'h17fd757;
+map_rom[89]=25'h1145455;
+map_rom[90]=25'h15755dd;
+map_rom[91]=25'h1451455;
+map_rom[92]=25'h17df7d5;
+map_rom[93]=25'h1040041;
+map_rom[94]=25'h1ffffff;
+end
+function wall; input integer lv,cx,cy; reg [24:0] row; begin if(lv<0||lv>=5||cx<0||cx>=25||cy<0||cy>=19)wall=1'b1; else begin row=map_rom[lv*19+cy];wall=row[cx];end end endfunction
+reg [19:0] box_pos_rom[0:9];
+initial begin
+box_pos_rom[0]={10'd70,10'd110};
+box_pos_rom[1]={10'd150,10'd190};
+box_pos_rom[2]={10'd110,10'd70};
+box_pos_rom[3]={10'd190,10'd230};
+box_pos_rom[4]={10'd110,10'd150};
+box_pos_rom[5]={10'd350,10'd30};
+box_pos_rom[6]={10'd150,10'd110};
+box_pos_rom[7]={10'd150,10'd270};
+box_pos_rom[8]={10'd30,10'd150};
+box_pos_rom[9]={10'd310,10'd230};
+end
+function [19:0] box_pos; input integer lv,idx; begin if(lv<0||lv>=5||idx<0||idx>=2)box_pos=20'd0; else box_pos=box_pos_rom[lv*2+idx];end endfunction
+reg [19:0] exit_pos_rom[0:4];
+initial begin
+exit_pos_rom[0]={10'd350,10'd350};
+exit_pos_rom[1]={10'd350,10'd110};
+exit_pos_rom[2]={10'd350,10'd350};
+exit_pos_rom[3]={10'd190,10'd350};
+exit_pos_rom[4]={10'd110,10'd270};
+end
+function [19:0] exit_pos; input integer lv,idx; begin if(lv<0||lv>=5||idx<0||idx>=1)exit_pos=20'd0; else exit_pos=exit_pos_rom[lv*1+idx];end endfunction
+reg [19:0] monster_pos_rom[0:19];
+initial begin
+monster_pos_rom[0]={10'd110,10'd190};
+monster_pos_rom[1]={10'd0,10'd0};
+monster_pos_rom[2]={10'd0,10'd0};
+monster_pos_rom[3]={10'd0,10'd0};
+monster_pos_rom[4]={10'd110,10'd30};
+monster_pos_rom[5]={10'd0,10'd0};
+monster_pos_rom[6]={10'd0,10'd0};
+monster_pos_rom[7]={10'd0,10'd0};
+monster_pos_rom[8]={10'd30,10'd230};
+monster_pos_rom[9]={10'd0,10'd0};
+monster_pos_rom[10]={10'd0,10'd0};
+monster_pos_rom[11]={10'd0,10'd0};
+monster_pos_rom[12]={10'd150,10'd70};
+monster_pos_rom[13]={10'd230,10'd270};
+monster_pos_rom[14]={10'd0,10'd0};
+monster_pos_rom[15]={10'd0,10'd0};
+monster_pos_rom[16]={10'd30,10'd230};
+monster_pos_rom[17]={10'd310,10'd270};
+monster_pos_rom[18]={10'd0,10'd0};
+monster_pos_rom[19]={10'd0,10'd0};
+end
+function [19:0] monster_pos; input integer lv,idx; begin if(lv<0||lv>=5||idx<0||idx>=4)monster_pos=20'd0; else monster_pos=monster_pos_rom[lv*4+idx];end endfunction

@@ -1,0 +1,7 @@
+results/
+obj_dir/
+__pycache__/
+*.vvp
+*.vcd
+*.raw
+*.log
